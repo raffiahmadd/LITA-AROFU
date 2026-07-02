@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LITA'AROFU.ID | Platform Dialog Reflektif v2.3</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+    <div id="app-loader" class="glass-loader">
+        <div class="spinner"></div>
+        <p class="mt-2 font-semibold text-gradient">Menyiapkan Ruang Refleksi...</p>
+    </div>
+
+    <!-- Toast Notification Container (replaces alert()) -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <nav class="glass-nav hidden" id="main-nav">
+        <div class="nav-container">
+            <div class="logo" id="nav-logo" data-target="home">LITA'AROFU<span>.</span>ID</div>
+            <button class="hamburger" id="btn-hamburger" aria-label="Buka menu"><i data-lucide="menu"></i></button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#" data-target="home"><i data-lucide="layout-dashboard"></i> Beranda</a></li>
+                <li><a href="#" data-target="raos"><i data-lucide="brain-circuit"></i> RAOS</a></li>
+                <li><a href="#" data-target="rembug"><i data-lucide="messages-square"></i> REMBUG</a></li>
+                <li><a href="#" data-target="sesrawung"><i data-lucide="users"></i> SESRAWUNG</a></li>
+                <li><a href="#" data-target="rumangsa"><i data-lucide="line-chart"></i> RUMANGSA</a></li>
+                <li id="nav-admin" class="hidden"><a href="#" data-target="admin" class="text-accent"><i data-lucide="shield-alert"></i> Developer</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="icon-btn theme-toggle" id="themeToggle"><i data-lucide="moon"></i></button>
+                <div class="profile-menu-wrap" data-target="profile">
+                    <img src="" id="nav-avatar" alt="Profil" class="avatar-sm">
+                    <div class="nav-user-info">
+                        <span id="nav-username" class="text-sm font-semibold">User</span>
+                        <span id="nav-rolebadge" class="text-xs text-muted">Member</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="app-content">
+        <section id="view-auth" class="view active auth-bg">
+            <div class="auth-card glass-card fade-in-up">
+                <div class="logo text-center mb-2">LITA'AROFU<span>.</span></div>
+                <p class="text-center text-sm text-muted mb-4">Platform Dialog Reflektif Berbasis Kawruh Jiwa</p>
+                <div class="auth-tabs">
+                    <button type="button" class="auth-tab active" data-mode="login">Masuk</button>
+                    <button type="button" class="auth-tab" data-mode="register">Daftar</button>
+                </div>
+                <form id="auth-form">
+                    <div class="input-group hidden" id="group-username">
+                        <label>Username Unik</label>
+                        <input type="text" id="auth-username" placeholder="@username">
+                    </div>
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" id="auth-email" required placeholder="email@contoh.com">
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="auth-pass" required minlength="6" placeholder="Minimal 6 karakter">
+                    </div>
+                    <div class="input-group hidden" id="group-confirm-pass">
+                        <label>Konfirmasi Password</label>
+                        <input type="password" id="auth-pass-confirm" minlength="6" placeholder="Ulangi password">
+                    </div>
+                    <div id="auth-error" class="auth-error hidden"></div>
+                    <button type="submit" class="btn-primary w-100 mt-2" id="btn-auth-submit">Masuk ke Ekosistem</button>
+                </form>
+                <div class="divider"><span>ATAU</span></div>
+                <button class="btn-secondary w-100 flex-center-row" id="btn-google-login" type="button">
+                    <i data-lucide="chrome" class="mr-2"></i> Masuk dengan Google
+                </button>
+            </div>
+        </section>
+
+        <section id="view-home" class="view hidden">
+            <header class="hero fade-in-up">
+                <div class="hero-eyebrow"><i data-lucide="sparkles"></i> Kawruh Jiwa Ki Ageng Suryomentaram</div>
+                <h1>Ruang Aman untuk<br><span class="highlight text-gradient">Berdialog & Berefleksi.</span></h1>
+                <p class="hero-desc">Pahami dirimu melalui mesin refleksi Socratic, dan jalin harmoni dengan sesama melalui aksi nyata. Dibangun untuk memperkuat moderasi beragama di era disrupsi digital.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary flex-center-row" id="btn-demo-pause"><i data-lucide="timer" class="mr-2"></i> Demo: Pause Before Comment</button>
+                    <button class="btn-secondary flex-center-row" data-target="raos">Mulai Jurnal Harian</button>
+                </div>
+            </header>
+            <div class="grid-3 mt-4 fade-in-up delay-1">
+                <div class="glass-card feature-card hover-lift" data-target="raos">
+                    <div class="feature-icon"><i data-lucide="brain-circuit"></i></div>
+                    <h3>RAOS</h3>
+                    <p class="text-sm text-muted">Jurnal Socratic. Temukan akar emosimu sebelum merespons sesuatu di dunia digital.</p>
+                </div>
+                <div class="glass-card feature-card hover-lift" data-target="rembug">
+                    <div class="feature-icon"><i data-lucide="messages-square"></i></div>
+                    <h3>REMBUG</h3>
+                    <p class="text-sm text-muted">Ruang dialog lintas iman publik. Diskusikan isu moderasi dengan aman dan terstruktur.</p>
+                </div>
+                <div class="glass-card feature-card hover-lift" data-target="sesrawung">
+                    <div class="feature-icon"><i data-lucide="users"></i></div>
+                    <h3>SESRAWUNG</h3>
+                    <p class="text-sm text-muted">Aksi kolaboratif & penggalangan dana. Pantau lini masa dan progres bersama volunteer lain.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ RAOS ============ -->
+        <section id="view-raos" class="view hidden">
+            <div class="flex-between mb-4">
+                <div class="raos-header">
+                    <h2 class="section-title"><i data-lucide="brain-circuit"></i> RAOS: Teman Refleksi</h2>
+                    <p class="text-muted">Jelajahi pikiranmu. Pilih skenario refleksi di bawah ini.</p>
+                </div>
+                <button class="btn-secondary" id="btn-raos-history"><i data-lucide="history" class="mr-2"></i> Riwayat Refleksi</button>
+            </div>
+
+            <div class="grid-3 mb-4" id="raos-scenarios">
+                <div class="glass-card hover-lift cursor-pointer raos-trigger" data-type="daily">
+                    <h4><i data-lucide="book-open" class="text-primary inline-icon"></i> Jurnal Harian</h4>
+                    <p class="text-xs text-muted">Refleksi umum keseharianmu.</p>
+                </div>
+                <div class="glass-card hover-lift cursor-pointer raos-trigger" data-type="news">
+                    <h4><i data-lucide="newspaper" class="text-primary inline-icon"></i> Pasca Berita Sensitif</h4>
+                    <p class="text-xs text-muted">Redakan emosi usai membaca berita.</p>
+                </div>
+                <div class="glass-card hover-lift cursor-pointer raos-trigger" data-type="dialogue">
+                    <h4><i data-lucide="message-circle" class="text-primary inline-icon"></i> Pasca REMBUG</h4>
+                    <p class="text-xs text-muted">Evaluasi prasangka usai berdialog.</p>
+                </div>
+            </div>
+
+            <div class="chat-interface glass-card p-0 hidden" id="raos-active-session">
+                <div class="raos-session-header flex-between p-3 border-bottom">
+                    <button class="icon-btn" id="btn-raos-back-main" title="Kembali ke menu RAOS"><i data-lucide="arrow-left"></i></button>
+                    <div class="text-center">
+                        <h4 id="raos-session-title" class="text-sm">Jurnal Harian</h4>
+                        <span class="text-xs text-muted">Sesi Refleksi Aktif</span>
+                    </div>
+                    <button class="icon-btn text-danger" id="btn-raos-cancel" title="Batalkan sesi"><i data-lucide="x"></i></button>
+                </div>
+                <div class="chat-history p-4" id="raos-chat-history"></div>
+                <div class="chat-input-area border-top p-3">
+                    <textarea id="raos-input" placeholder="Tuliskan jawabanmu..." rows="1"></textarea>
+                    <div class="chat-actions">
+                        <button class="btn-primary icon-btn-solid ml-2" id="btn-raos-send"><i data-lucide="send"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card hidden" id="raos-history-session">
+                <div class="flex-between mb-4">
+                    <h3>Riwayat Refleksi</h3>
+                    <button class="btn-secondary text-sm" id="btn-raos-back"><i data-lucide="arrow-left" class="mr-2"></i> Kembali</button>
+                </div>
+                <div id="raos-history-list" class="grid-2">
+                    <div class="empty-state w-100 col-span-2 text-center p-4">
+                        <i data-lucide="inbox" size="48" class="text-muted mb-2 mx-auto"></i>
+                        <p class="text-muted">Belum ada riwayat refleksi. Mulai sesi pertamamu hari ini.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ REMBUG ============ -->
+        <section id="view-rembug" class="view hidden">
+            <div class="flex-between mb-4">
+                <div>
+                    <h2 class="section-title"><i data-lucide="messages-square"></i> REMBUG</h2>
+                    <p class="text-muted">Dialog Publik Lintas Iman</p>
+                </div>
+                <button class="btn-primary flex-center-row" id="btn-create-rembug"><i data-lucide="plus" class="mr-2"></i> Buat Dialog</button>
+            </div>
+
+            <div class="tabs mb-4">
+                <button class="tab-btn active" data-tab="rembug-all">Semua Dialog</button>
+                <button class="tab-btn" data-tab="rembug-mine">Dialog Saya</button>
+            </div>
+
+            <div class="grid-3" id="rembug-list">
+                <div class="empty-state w-100 col-span-2 text-center p-4"><p class="text-muted">Memuat dialog...</p></div>
+            </div>
+        </section>
+
+        <!-- ============ SESRAWUNG ============ -->
+        <section id="view-sesrawung" class="view hidden">
+            <div class="flex-between mb-4">
+                <div>
+                    <h2 class="section-title"><i data-lucide="users"></i> SESRAWUNG</h2>
+                    <p class="text-muted">Aksi Sosial & Penggalangan Dana</p>
+                </div>
+                <button class="btn-primary flex-center-row" id="btn-create-sesrawung"><i data-lucide="plus" class="mr-2"></i> Buat Aksi</button>
+            </div>
+
+            <div class="tabs mb-4">
+                <button class="tab-btn active" data-tab="sesrawung-all">Semua Aksi</button>
+                <button class="tab-btn" data-tab="sesrawung-mine">Aksi Saya</button>
+            </div>
+
+            <div class="grid-3" id="sesrawung-list">
+                <div class="empty-state w-100 col-span-2 text-center p-4"><p class="text-muted">Memuat aksi...</p></div>
+            </div>
+        </section>
+
+        <section id="view-rumangsa" class="view hidden">
+            <h2 class="section-title"><i data-lucide="line-chart"></i> RUMANGSA: Dasbor Analitik</h2>
+            <p class="text-muted mb-4">Pantau perkembangan indeks ketenangan dan partisipasimu.</p>
+            <div class="dashboard-grid">
+                <div class="glass-card stat-card hover-lift">
+                    <div class="stat-icon"><i data-lucide="activity"></i></div>
+                    <h3>Indeks Harmoni</h3>
+                    <div class="stat-value highlight text-gradient" id="stat-harmony">0%</div>
+                </div>
+                <div class="glass-card stat-card hover-lift">
+                    <div class="stat-icon"><i data-lucide="flame"></i></div>
+                    <h3>Refleksi Beruntun</h3>
+                    <div class="stat-value" id="stat-streak">0 Hari</div>
+                </div>
+                <div class="glass-card stat-card hover-lift">
+                    <div class="stat-icon"><i data-lucide="award"></i></div>
+                    <h3>Badge Aktif</h3>
+                    <div class="stat-value text-accent" id="stat-badge">Pemula</div>
+                </div>
+
+                <div class="glass-card col-span-2">
+                    <h3>Riwayat Empati & Ketenangan</h3>
+                    <div class="chart-wrapper"><canvas id="empathyChart"></canvas></div>
+                </div>
+
+                <div class="glass-card">
+                    <h3>Riwayat Jurnal</h3>
+                    <ul class="activity-list mt-2" id="dashboard-activities">
+                        <li class="empty-state text-center text-sm p-4 text-muted">Jurnal kosong.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-profile" class="view hidden">
+            <div class="profile-container glass-card mx-auto" style="max-width: 600px;">
+                <div class="profile-header flex-center text-center mb-4 relative">
+                    <div class="avatar-wrapper mb-2 relative group">
+                        <img src="" id="profile-avatar" class="avatar-lg" alt="Avatar">
+                        <label for="upload-avatar" class="avatar-overlay cursor-pointer">
+                            <i data-lucide="camera"></i>
+                        </label>
+                        <input type="file" id="upload-avatar" class="hidden" accept="image/*">
+                    </div>
+                    <h3 id="profile-name" class="text-xl">Memuat...</h3>
+                    <p class="text-muted" id="profile-username">@username</p>
+                    <span class="badge-pill badge-rembug mt-2" id="profile-role">User</span>
+                </div>
+                <div class="divider"></div>
+                <form id="profile-form" class="mt-4">
+                    <h4 class="mb-2">Edit Profil</h4>
+                    <div class="input-group">
+                        <label>Nama Lengkap</label>
+                        <input type="text" id="prof-fullname" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Bio (Misi Personal)</label>
+                        <textarea id="prof-bio" rows="2" placeholder="Ceritakan tujuanmu berada di ekosistem ini..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary w-100 mb-4" id="btn-save-profile">Simpan Profil</button>
+                </form>
+                <div class="divider"></div>
+                <button class="btn-danger w-100 flex-center-row" id="btn-logout" type="button"><i data-lucide="log-out" class="mr-2"></i> Keluar (Logout)</button>
+            </div>
+        </section>
+
+        <section id="view-admin" class="view hidden">
+            <h2 class="section-title"><i data-lucide="shield-alert"></i> Developer Console</h2>
+            <p class="text-muted mb-4">Pusat persetujuan dan manajemen ekosistem.</p>
+            <div class="admin-grid">
+                <div class="glass-card col-span-2">
+                    <h3>Antrean Persetujuan (Pending Approval)</h3>
+                    <div class="table-responsive mt-2">
+                        <table class="admin-table w-100">
+                            <thead><tr><th>Tipe</th><th>Judul & Kreator</th><th>Jadwal</th><th>Aksi</th></tr></thead>
+                            <tbody id="admin-pending-list">
+                                <tr><td colspan="4" class="text-center text-muted">Memuat antrean...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============ PAUSE BEFORE COMMENT ============ -->
+    <div id="pause-modal" class="modal hidden">
+        <div class="modal-content glass-card p-0" style="max-width: 500px; overflow: hidden;">
+            <div class="p-6 bg-surface text-center border-bottom">
+                <div class="flex-center mb-2 text-accent"><i data-lucide="timer" size="40" class="pulse-anim"></i></div>
+                <h3 class="text-lg">Pause Before Comment</h3>
+                <p class="text-sm text-muted mt-1">Mari luangkan waktu <span class="highlight font-semibold">30 detik</span> untuk mawas diri sebelum merespons konten sensitif.</p>
+            </div>
+
+            <div class="p-6" id="pause-step-1">
+                <div class="simulated-post p-3 mb-4 rounded bg-dark border">
+                    <p class="text-xs text-muted mb-1">Simulasi Komentar Provokatif:</p>
+                    <p class="font-semibold text-danger">"Agama X itu menyesatkan dan merusak tatanan masyarakat!"</p>
+                </div>
+                <p class="mb-3 font-semibold text-center">Apa yang sebenarnya membuatmu merasa marah saat membaca ini?</p>
+                <div class="socratic-choices flex-center gap-2">
+                    <button class="btn-secondary w-100 text-left choice-btn">Isi postingannya tidak berdasar</button>
+                    <button class="btn-secondary w-100 text-left choice-btn">Cara penyampaiannya kasar</button>
+                    <button class="btn-secondary w-100 text-left choice-btn">Merasa identitasku diserang</button>
+                </div>
+            </div>
+
+            <div class="p-6 hidden text-center" id="pause-step-2">
+                <p class="mb-3 font-semibold">Jika orang lain membaca balasan emosionalmu, apakah mereka akan merasa dipahami atau justru merasa diserang balik?</p>
+                <textarea id="pause-reflection-input" class="w-100 p-3 bg-dark border rounded mb-3" rows="3" placeholder="Tuliskan refleksimu..."></textarea>
+                <button class="btn-primary w-100" id="btn-pause-next">Lanjutkan</button>
+            </div>
+
+            <div class="p-6 hidden text-center" id="pause-step-3">
+                <div class="text-primary mb-3"><i data-lucide="check-circle" size="48"></i></div>
+                <p class="mb-4">Terima kasih telah mengambil jeda. Ketenangan adalah kunci harmoni.</p>
+                <div class="flex-between gap-2">
+                    <button class="btn-danger w-100" id="btn-pause-close-1">Tetap Kirim</button>
+                    <button class="btn-primary w-100" id="btn-pause-close-2">Perbaiki Komentar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ ROOM DETAIL MODAL ============ -->
+    <div id="room-modal" class="modal hidden">
+        <div class="modal-content glass-card p-0 flex-col" style="max-width: 800px; height: 90vh;">
+            <div class="room-header p-4 border-bottom bg-surface">
+                <div class="flex-between">
+                    <div>
+                        <h3 id="room-title" class="flex-align text-lg"><i data-lucide="hash" class="mr-2 text-muted"></i> Judul</h3>
+                        <p class="text-xs text-muted mt-1" id="room-meta">Kreator: @user | Peserta: 0</p>
+                    </div>
+                    <button class="icon-btn close-modal text-muted"><i data-lucide="x"></i></button>
+                </div>
+
+                <div id="room-donation" class="donation-card mt-3 hidden"></div>
+
+                <div class="tabs mt-3" id="room-tabs">
+                    <button class="tab-btn active" data-tab="chat">Chat Room</button>
+                    <button class="tab-btn" data-tab="timeline">Lini Masa</button>
+                </div>
+            </div>
+
+            <div class="room-body flex-1 overflow-y-auto p-4" id="tab-chat">
+                <div class="chat-messages" id="live-chat-messages">
+                    <div class="empty-state text-center text-muted p-4">Memuat riwayat percakapan...</div>
+                </div>
+            </div>
+            <div class="chat-input-area border-top p-3 bg-surface" id="chat-input-section">
+                <div id="chat-image-preview" class="chat-image-preview hidden">
+                    <img id="chat-image-preview-img" src="" alt="preview">
+                    <button type="button" id="btn-remove-preview" class="icon-btn text-danger"><i data-lucide="x-circle"></i></button>
+                </div>
+                <div class="chat-input-wrapper flex-align w-100">
+                    <input type="file" id="chat-image-input" accept="image/*" class="hidden">
+                    <button class="icon-btn text-muted" id="btn-attach-image"><i data-lucide="image"></i></button>
+                    <input type="text" id="live-chat-input" class="w-100" placeholder="Ketik pesan komunitas...">
+                    <button class="btn-primary icon-btn-solid ml-2" id="btn-send-live"><i data-lucide="send"></i></button>
+                </div>
+            </div>
+
+            <div class="room-body flex-1 overflow-y-auto p-4 hidden" id="tab-timeline">
+                <div class="glass-card mb-4 p-3 bg-surface">
+                    <textarea class="w-100 bg-transparent border-none text-main focus-none resize-none" rows="2" placeholder="Bagikan dokumentasi atau pembaruan..." id="timeline-input"></textarea>
+                    <div class="flex-between border-top pt-2 mt-2">
+                        <button class="icon-btn text-muted"><i data-lucide="camera"></i></button>
+                        <button class="btn-primary text-xs py-1" id="btn-post-timeline">Posting</button>
+                    </div>
+                </div>
+                <div id="timeline-feed">
+                    <div class="empty-state text-center text-muted p-4">Belum ada pembaruan lini masa.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ CREATE CAMPAIGN MODAL ============ -->
+    <div id="create-modal" class="modal hidden">
+        <div class="modal-content glass-card p-0" style="max-width: 480px;">
+            <div class="p-4 border-bottom flex-between bg-surface">
+                <h3 id="create-modal-title">Buat Kampanye</h3>
+                <button class="icon-btn close-create-modal text-muted"><i data-lucide="x"></i></button>
+            </div>
+            <form id="create-form" class="p-4">
+                <div class="input-group">
+                    <label>Judul</label>
+                    <input type="text" id="create-title" required placeholder="Contoh: Bincang Toleransi">
+                </div>
+                <div class="input-group">
+                    <label>Kategori (Riset / Topik)</label>
+                    <input type="text" id="create-category" required placeholder="Contoh: Riset Sosial">
+                </div>
+                <div class="input-group">
+                    <label>Deskripsi Singkat</label>
+                    <textarea id="create-desc" rows="2" required placeholder="Jelaskan tujuan dialog/aksi ini secara singkat..."></textarea>
+                </div>
+                <div class="grid-2 gap-4">
+                    <div class="input-group"><label>Mulai</label><input type="datetime-local" id="create-start" required></div>
+                    <div class="input-group"><label>Selesai</label><input type="datetime-local" id="create-end" required></div>
+                </div>
+
+                <div id="donation-fields" class="hidden">
+                    <div class="divider"><span>Info Donasi (Opsional)</span></div>
+                    <div class="grid-2 gap-4">
+                        <div class="input-group"><label>Nama Bank</label><input type="text" id="donasi-bank" placeholder="Contoh: BCA"></div>
+                        <div class="input-group"><label>No. Rekening</label><input type="text" id="donasi-rekening" placeholder="1234567890"></div>
+                    </div>
+                    <div class="input-group"><label>Nama Pemilik Rekening</label><input type="text" id="donasi-pemilik" placeholder="Nama sesuai rekening"></div>
+                    <div class="input-group"><label>Dompet Digital (Opsional)</label><input type="text" id="donasi-ewallet" placeholder="Contoh: GoPay 0812xxxxxxx"></div>
+                    <div class="input-group"><label>Kontak Konfirmasi Donasi</label><input type="text" id="donasi-kontak" placeholder="WhatsApp / Email"></div>
+                    <div class="input-group">
+                        <label>Unggah QRIS (Opsional)</label>
+                        <input type="file" id="donasi-qris" accept="image/*">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary w-100 mt-2" id="btn-create-submit">Ajukan ke Developer</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============ JOIN CONFIRMATION MODAL ============ -->
+    <div id="join-modal" class="modal hidden">
+        <div class="modal-content glass-card p-0" style="max-width: 440px;">
+            <div class="p-4 border-bottom flex-between bg-surface">
+                <h3><i data-lucide="user-plus" class="mr-2 inline-icon-lg"></i> Konfirmasi Bergabung</h3>
+                <button class="icon-btn close-join-modal text-muted"><i data-lucide="x"></i></button>
+            </div>
+            <div class="p-4">
+                <h4 id="join-modal-title">Judul Kampanye</h4>
+                <p class="text-xs text-muted mt-1" id="join-modal-meta">Kreator: @user | Anggota: 0</p>
+                <p class="text-sm mt-3" id="join-modal-desc">Deskripsi singkat.</p>
+                <div class="glass-card bg-surface mt-3 p-3 text-xs text-muted">
+                    Dengan menekan "Bergabung", kamu akan menjadi anggota komunitas ini dan dapat mengikuti percakapan serta pembaruan terkait.
+                </div>
+                <div class="flex-between gap-2 mt-4">
+                    <button class="btn-secondary w-100 close-join-modal" type="button">Batal</button>
+                    <button class="btn-primary w-100" id="btn-join-confirm" type="button">Bergabung</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ QRIS LIGHTBOX ============ -->
+    <div id="lightbox-modal" class="modal hidden">
+        <div class="lightbox-content">
+            <button class="icon-btn close-lightbox text-white" id="btn-close-lightbox"><i data-lucide="x"></i></button>
+            <img id="lightbox-img" src="" alt="Perbesar gambar">
+        </div>
+    </div>
+
+    <!-- ============ GENERIC CONFIRM MODAL (replaces confirm()) ============ -->
+    <div id="confirm-modal" class="modal hidden">
+        <div class="modal-content glass-card p-0" style="max-width: 400px;">
+            <div class="p-4 text-center">
+                <div class="flex-center mb-2 text-accent"><i data-lucide="help-circle" size="36" id="confirm-icon"></i></div>
+                <h3 id="confirm-title" class="text-lg mb-2">Konfirmasi</h3>
+                <p class="text-sm text-muted" id="confirm-message">Apakah kamu yakin?</p>
+                <div class="flex-between gap-2 mt-4">
+                    <button class="btn-secondary w-100" id="btn-confirm-cancel">Batal</button>
+                    <button class="btn-danger w-100" id="btn-confirm-ok">Ya, Lanjutkan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
